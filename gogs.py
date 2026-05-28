@@ -160,7 +160,7 @@ def gogs_preflight(target_url, session):
         print(f'[-] Target returned HTTP {r.status_code}')
         return result
 
-    if 'Gogs' not in r.text and 'gogs' not in r.text:
+    if not re.search(r'<meta +name="author" +content="Gogs" */>', r.text):
         print('[-] Target does not appear to be running Gogs')
         return result
 
@@ -175,7 +175,7 @@ def gogs_preflight(target_url, session):
             result.version = ver
             print(f'[+] Version: {ver}')
         else:
-            print(f'[*] Version fingerprint: {m.group(1)[:12]}...')
+            print(f'[*] Unknown Gogs commit hash: {m.group(1)}')
     else:
         print('[*] Version fingerprint: unavailable')
 

