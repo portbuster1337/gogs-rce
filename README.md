@@ -3,7 +3,7 @@
 Authenticated remote code execution against Gogs (<= 0.14.2 and 0.15.0+dev)
 via argument injection in the pull request merge flow.
 
-No CVE assigned as of May 2026.
+CVE-2026-52806
 
 ## Vulnerability
 
